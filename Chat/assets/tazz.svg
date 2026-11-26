@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 146 73" role="img" aria-label="Tazz Social Club">
+  <g fill="#f3eee5" transform="translate(8 3) skewX(-9)">
+    <path d="M0 0h30v10h-8v32H9V10H0z"/>
+    <path fill-rule="evenodd" d="M32 0h17l8 42H44l-1-8H33l-2 8H19zm4 25h6l-2-16z"/>
+    <path d="M58 0h35v9L73 32h18v10H54v-9L75 10H58zM96 0h42v9l-25 23h24v10H92v-9l24-23H96z"/>
+  </g>
+  <text x="3" y="61" fill="#f3eee5" font-family="Arial, sans-serif" font-weight="900" font-size="13" letter-spacing="4.2" textLength="137" lengthAdjust="spacingAndGlyphs">SOCIAL CLUB</text>
+  <path fill="#f3eee5" d="M3 66h136v3H3z"/><path fill="#315278" d="M105 66h8l-2 3h-8z"/><path fill="#c54a35" d="M118 66h8l-2 3h-8z"/>
+</svg>

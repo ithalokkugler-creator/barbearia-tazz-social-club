@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="pt-BR" class="is-loading">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Barbearia Tazz Social Club | Barbearia em Paranaguá – PR</title>
+  <meta name="description" content="Corte, barba e toalha quente com o Padrão Tazz. Ambiente vintage, climatizado, com bar e estacionamento. Nota 5,0 no Google. Agende seu horário em Paranaguá." />
+  <meta name="theme-color" content="#121212" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Barbearia Tazz Social Club — Paranaguá" />
+  <meta property="og:description" content="Uma nova experiência para uma antiga tradição. Corte e barba com Padrão Tazz." />
+  <meta property="og:image" content="/fotos/salao-1360.webp" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="/fotos/salao-2048.webp" media="(min-width: 768px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="/fotos/salao-mobile.webp" media="(max-width: 767px)" fetchpriority="high" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarberShop",
+    "name": "Barbearia Tazz Social Club",
+    "image": "/fotos/salao-1360.webp",
+    "telephone": "+55 41 99803-7006",
+    "priceRange": "R$ 20–300",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Gov. Bento Munhoz da Rocha Neto, 43 – Vila Itiberê",
+      "addressLocality": "Paranaguá",
+      "addressRegion": "PR",
+      "postalCode": "83209-000",
+      "addressCountry": "BR"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "19:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "15:00" }
+    ],
+    "paymentAccepted": "Dinheiro, PIX, Boleto, Cartão de crédito, Cartão de débito",
+    "sameAs": ["https://www.instagram.com/tazzsocialclub/", "https://www.facebook.com/tazzsocialclub/"]
+  }
+  </script>
+  <script>
+    // Preferências antes do primeiro paint (evita "piscar" o loader para quem pausou as animações).
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var paused = localStorage.getItem('tazz:pausado') === '1';
+      if (reduce || paused) d.classList.add('no-motion');
+      if (sessionStorage.getItem('tazz:visitou') === '1') d.classList.add('is-return');
+    })();
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ============ LOADER: ACENDENDO AS LUZES ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__door loader__door--l"></div>
+    <div class="loader__door loader__door--r"></div>
+    <div class="loader__track">
+      <span class="loader__rail"></span>
+      <span class="spot"><i class="spot__head"><i class="spot__lens"></i></i><i class="spot__cone"></i></span>
+      <span class="spot"><i class="spot__head"><i class="spot__lens"></i></i><i class="spot__cone"></i></span>
+      <span class="spot"><i class="spot__head"><i class="spot__lens"></i></i><i class="spot__cone"></i></span>
+      <span class="spot"><i class="spot__head"><i class="spot__lens"></i></i><i class="spot__cone"></i></span>
+      <span class="spot"><i class="spot__head"><i class="spot__lens"></i></i><i class="spot__cone"></i></span>
+    </div>
+    <div class="loader__center">
+      <span class="logo logo--loader">
+        <span class="logo__top">
+          <span class="logo__tazz"><span class="lt" style="--w:52">T</span><span class="lt" style="--w:58">A</span><span class="lt" style="--w:104">Z</span><span class="lt" style="--w:146">Z</span></span>
+          <span class="logo__side">
+            <span class="logo__sc"><span class="logo__sc-line">SOCIAL</span><span class="logo__sc-line">CLUB</span></span>
+            <span class="logo__bar"><i class="logo__seg logo__seg--a"></i><i class="logo__stripe logo__stripe--b"></i><i class="logo__stripe logo__stripe--r"></i><i class="logo__seg logo__seg--c"></i></span>
+          </span>
+        </span>
+        <span class="logo__bb">BARBEARIA</span>
+      </span>
+    </div>
+    <div class="loader__meta">
+      <span class="loader__count" data-loader-count>000</span>
+      <span class="loader__phrase">Acendendo as luzes</span>
+      <span class="loader__place">Paranaguá — PR</span>
+    </div>
+  </div>
+  <p class="sr-only" aria-live="polite" data-loader-live>Carregando a Tazz Social Club…</p>
+
+  <!-- ============ HUD ============ -->
+  <header class="hud" data-hud data-theme="escuro">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
+      <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
+      <span class="menu-btn__label" data-menu-label>Menu</span>
+    </button>
+    <a class="hud__logo" href="#topo" aria-label="Tazz Social Club — voltar ao início" data-scroll-to="#topo">
+      <span class="logo logo--hud" aria-hidden="true">
+        <span class="logo__top">
+          <span class="logo__tazz"><span class="lt" style="--w:52">T</span><span class="lt" style="--w:58">A</span><span class="lt" style="--w:104">Z</span><span class="lt" style="--w:146">Z</span></span>
+          <span class="logo__side">
+            <span class="logo__sc"><span class="logo__sc-line">SOCIAL</span><span class="logo__sc-line">CLUB</span></span>
+            <span class="logo__bar"><i class="logo__seg logo__seg--a"></i><i class="logo__stripe logo__stripe--b"></i><i class="logo__stripe logo__stripe--r"></i><i class="logo__seg logo__seg--c"></i></span>
+          </span>
+        </span>
+      </span>
+    </a>
+    <div class="hud__right">
+      <span class="status" data-status><i class="status__dot"></i><span data-status-text>Horário</span></span>
+      <a class="hud__cta" href="/agendar-v2/" data-link="agendar" data-cursor-label="Agendar">
+        <span class="hud__cta-text">Agendar</span>
+        <span class="mini-stripes" aria-hidden="true"><i></i><i></i></span>
+      </a>
+    </div>
+  </header>
+
+  <!-- MENU: a página vira reflexo num espelho -->
+  <nav class="menu" id="menu" aria-label="Menu principal" data-menu>
+    <div class="menu__wall" aria-hidden="true"></div>
+    <div class="menu__inner">
+      <p class="eyebrow menu__eyebrow">Navegue pela casa</p>
+      <ul class="menu__list">
+        <li><a class="menu__link" href="#historia" data-nav><span class="menu__num">01</span><span class="menu__word">A Casa</span></a></li>
+        <li><a class="menu__link" href="#ritual" data-nav><span class="menu__num">02</span><span class="menu__word">O Ritual</span></a></li>
+        <li><a class="menu__link" href="#servicos" data-nav><span class="menu__num">03</span><span class="menu__word">Serviços</span></a></li>
+        <li><a class="menu__link" href="#equipe" data-nav><span class="menu__num">04</span><span class="menu__word">Equipe</span></a></li>
+        <li><a class="menu__link" href="#parede" data-nav><span class="menu__num">05</span><span class="menu__word">Galeria</span></a></li>
+        <li><a class="menu__link" href="#experience" data-nav><span class="menu__num">06</span><span class="menu__word">Experience</span></a></li>
+        <li><a class="menu__link" href="#visite" data-nav><span class="menu__num">07</span><span class="menu__word">Visite</span></a></li>
+      </ul>
+      <div class="menu__foot">
+        <span class="status status--menu" data-status><i class="status__dot"></i><span data-status-text>Horário</span></span>
+        <span>Av. Gov. Bento Munhoz da Rocha Neto, 43 · Paranaguá</span>
+        <a href="https://wa.me/5541998037006" target="_blank" rel="noopener" data-link="whatsapp">WhatsApp (41) 99803-7006</a>
+        <a href="https://www.instagram.com/tazzsocialclub/" target="_blank" rel="noopener">@tazzsocialclub</a>
+      </div>
+    </div>
+  </nav>
+  <div class="mirror-frame" data-mirror-frame aria-hidden="true"><span class="plaquinha mirror-frame__plate">Voltar</span></div>
+
+  <!-- CTA flutuante + selo -->
+  <div class="float-cta" data-float-cta>
+    <div class="selo" aria-hidden="true" data-selo>
+      <svg viewBox="0 0 120 120" class="selo__svg">
+        <defs><path id="selo-circulo" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
+        <text><textPath href="#selo-circulo" startOffset="0">PADRÃO TAZZ · BARBEARIA · PARANAGUÁ – PR · </textPath></text>
+      </svg>
+      <svg viewBox="0 0 40 40" class="selo__icon"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="29" r="5"/><circle cx="28" cy="29" r="5"/><path d="M15.5 25.5 29 8M24.5 25.5 11 8"/></g></svg>
+    </div>
+    <a class="btn btn--paper btn--float" href="/agendar-v2/" data-magnetic data-cursor-label="Agendar" data-link="agendar">
+      <span class="mini-stripes" aria-hidden="true"><i></i><i></i></span>
+      <span class="btn__text">Agendar horário</span>
+      <span class="btn__fill" aria-hidden="true"></span>
+    </a>
+  </div>
+
+  <!-- Barra fixa no celular -->
+  <div class="mobile-bar" data-mobile-bar>
+    <a class="mobile-bar__main" href="/agendar-v2/" data-link="agendar">
+      <span class="mini-stripes" aria-hidden="true"><i></i><i></i></span> Agendar horário
+    </a>
+    <a class="mobile-bar__wa" href="https://wa.me/5541998037006" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp" data-link="whatsapp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+    </a>
+  </div>
+
+  <!-- Indicador de scroll: poste de barbeiro -->
+  <div class="pole" data-pole aria-hidden="true">
+    <span class="pole__cap"></span>
+    <span class="pole__body"><span class="pole__stripes" data-pole-stripes></span></span>
+    <span class="pole__cap"></span>
+    <span class="pole__label" data-pole-label>Início</span>
+  </div>
+
+  <!-- Transição "listras do poste" -->
+  <div class="stripes-transition" data-stripes aria-hidden="true">
+    <i class="stripes-transition__band stripes-transition__band--paper"></i>
+    <i class="stripes-transition__band stripes-transition__band--red"></i>
+    <i class="stripes-transition__band stripes-transition__band--blue"></i>
+    <div class="stripes-transition__black"><span class="stripes-transition__word" data-stripes-word>Tazz</span></div>
+  </div>
+
+  <!-- Gaveta da equipe -->
+  <div class="drawer" data-drawer aria-hidden="true">
+    <div class="drawer__overlay" data-drawer-close></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
+      <button class="drawer__close" type="button" data-drawer-close aria-label="Fechar">Fechar ✕</button>
+      <div class="drawer__content" data-drawer-content></div>
+    </aside>
+  </div>
+
+  <!-- Lightbox da galeria -->
+  <div class="lightbox" data-lightbox aria-hidden="true" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="Fechar foto">Fechar ✕</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Foto anterior">←</button>
+    <figure class="lightbox__figure"><img class="lightbox__img" data-lightbox-img alt="" /><figcaption class="lightbox__cap serif" data-lightbox-cap></figcaption></figure>
+    <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Próxima foto">→</button>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ PÁGINA ============ -->
+  <div id="app" data-app>
+    <main id="conteudo">
+
+      <!-- S1 HERO -->
+      <section class="hero" id="topo" data-theme="escuro" data-label="Início">
+        <div class="hero__media" data-hero-media>
+          <picture class="hero__layer hero__layer--base">
+            <source media="(max-width: 767px)" srcset="/fotos/salao-mobile.webp" />
+            <img src="/fotos/salao-2048.webp" width="2048" height="1154" alt="Salão da Tazz Social Club com cadeiras de couro caramelo, parede de tijolos e luminárias verdes" fetchpriority="high" decoding="async" />
+          </picture>
+          <picture class="hero__layer hero__layer--lit" aria-hidden="true">
+            <source media="(max-width: 767px)" srcset="/fotos/salao-mobile.webp" />
+            <img src="/fotos/salao-2048.webp" width="2048" height="1154" alt="" decoding="async" />
+          </picture>
+          <canvas class="hero__gl" data-hero-gl aria-hidden="true"></canvas>
+          <div class="hero__shade" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero__content wrap">
+          <h1 class="hero__title">
+            <span class="eyebrow hero__eyebrow" data-hero-eyebrow>Barbearia Tazz Social Club · Paranaguá – PR</span>
+            <span class="display hero__display" data-hero-title>
+              <span class="line" data-widths="78,78,78,78,78,78">Padrão</span>
+              <span class="line" data-widths="56,62,104,146,80">Tazz.</span>
+            </span>
+          </h1>
+          <p class="hero__sub serif" data-hero-sub>Uma nova experiência para uma antiga tradição.</p>
+          <div class="hero__actions" data-hero-actions>
+            <a class="btn btn--paper" href="/agendar-v2/" data-magnetic data-cursor-label="Agendar" data-link="agendar">
+              <span class="mini-stripes" aria-hidden="true"><i></i><i></i></span>
+              <span class="btn__text">Agendar horário</span><span class="btn__fill" aria-hidden="true"></span>
+            </a>
+            <a class="btn btn--ghost" href="#historia" data-scroll-to="#historia" data-magnetic>
+              <span class="btn__text">Conhecer a casa</span><span class="btn__arrow" aria-hidden="true">↓</span><span class="btn__fill" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+
+        <a class="hero__rating" href="https://www.google.com/search?q=Barbearia+Tazz+Social+Club+Paranagu%C3%A1" target="_blank" rel="noopener" data-hero-rating data-cursor-label="Ver">
+          <span class="hero__rating-score">5,0</span>
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <span class="hero__rating-text"><b data-count-to="828">828</b> avaliações no Google</span>
+        </a>
+
+        <div class="hero__scroll" data-hero-scroll aria-hidden="true">
+          <span class="pole pole--mini"><span class="pole__body"><span class="pole__stripes pole__stripes--auto"></span></span></span>
+          <span>Role</span>
+        </div>
+      </section>
+
+      <!-- S2 HISTÓRIA -->
+      <section class="historia section" id="historia" data-theme="tijolo" data-label="A Casa">
+        <div class="historia__bg" aria-hidden="true"><div class="historia__bricks"></div></div>
+        <div class="wrap historia__grid">
+          <div class="historia__labels" data-reveal>
+            <span class="serif">Nossa história</span>
+            <span class="serif">Desde [ano]</span>
+          </div>
+          <figure class="historia__media moldura" data-slot-figure="historiaRetrato">
+            <div class="moldura__inner">
+              <img class="historia__img" data-slot="historiaRetrato" alt="Estação de trabalho com espelho de moldura verde e plaquinha de nome" loading="lazy" />
+              <img class="historia__img historia__img--blur" data-slot="historiaRetrato" alt="" aria-hidden="true" loading="lazy" />
+            </div>
+            <figcaption class="plaquinha moldura__plate">A Casa</figcaption>
+          </figure>
+          <div class="historia__title">
+            <div class="pendente-slot" data-pendente></div>
+            <h2 class="display display--xl" data-stretch>
+              <span class="line" data-widths="70">+10 anos</span>
+              <span class="line" data-widths="70">de navalha.</span>
+            </h2>
+          </div>
+          <div class="historia__text">
+            <p class="body-l" data-reveal>A Tazz nasceu das mãos do Herivelto: mais de dez anos de cadeira, aprendendo ao lado de grandes nomes da barbearia nacional e internacional. Aqui, corte e barba vêm com conversa, toalha quente e atenção total. Um ambiente vintage com alma contemporânea, onde pais, filhos e avôs dividem a mesma cadeira.</p>
+            <p class="body-l historia__strong" data-reveal><strong>Lá fora, a correria. Aqui dentro, uma pausa pra cuidar de você.</strong></p>
+            <blockquote class="quote historia__quote" data-reveal>
+              <p>“Bom corte não acontece por acaso.”</p>
+              <cite class="eyebrow">Herivelto Tazz · Fundador</cite>
+            </blockquote>
+            <a class="btn btn--paper" href="/agendar-v2/?barbeiro=herivelto" data-magnetic data-cursor-label="Agendar" data-reveal>
+              <span class="mini-stripes" aria-hidden="true"><i></i><i></i></span>
+              <span class="btn__text">Agendar com o Herivelto</span><span class="btn__fill" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- S3 ÍNDICE DA CASA -->
+      <section class="indice section" id="casa" data-theme="escuro" data-label="Índice">
+        <div class="wrap indice__grid">
+          <div class="indice__head" data-reveal>
+            <span class="eyebrow">A casa</span>
+            <span class="serif">Escolha por onde começar</span>
+          </div>
+          <ol class="indice__list" data-indice>
+            <li><a class="indice__item" href="#servicos" data-indice-item data-img="indiceServicos" data-cursor-label="Ver"><span class="indice__num">01</span><span class="indice__word display">Serviços</span><span class="indice__note serif">o cardápio da casa</span></a></li>
+            <li><a class="indice__item" href="#equipe" data-indice-item data-img="indiceEquipe" data-cursor-label="Ver"><span class="indice__num">02</span><span class="indice__word display">Equipe</span><span class="indice__note serif">quem cuida de você</span></a></li>
+            <li><a class="indice__item" href="#ritual" data-indice-item data-img="indiceRitual" data-cursor-label="Ver"><span class="indice__num">03</span><span class="indice__word display">O Ritual</span><span class="indice__note serif">do jeito que deve ser</span></a></li>
+            <li><a class="indice__item" href="#parede" data-indice-item data-img="indiceParede" data-cursor-label="Ver"><span class="indice__num">04</span><span class="indice__word display">A Parede</span><span class="indice__note serif">a casa em quadros</span></a></li>
+            <li><a class="indice__item" href="#experience" data-indice-item data-img="indiceExperience" data-cursor-label="Ver"><span class="indice__num">05</span><span class="indice__word display">Experience</span><span class="indice__note serif">a Tazz vai até você</span></a></li>
+          </ol>
+          <div class="indice__mirror moldura" aria-hidden="true" data-indice-mirror>
+            <div class="moldura__inner">
+              <img class="indice__img is-active" data-indice-img alt="" />
+              <img class="indice__img" data-indice-img alt="" />
+            </div>
+            <span class="plaquinha moldura__plate" data-indice-plate>Serviços</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- S4 O RITUAL -->
+      <section class="ritual section" id="ritual" data-theme="escuro" data-label="O Ritual">
+        <div class="ritual__pin" data-ritual-pin>
+          <div class="wrap ritual__head">
+            <span class="eyebrow" data-reveal>O ritual</span>
+            <h2 class="display display--xl" data-stretch>
+              <span class="line" data-widths="74">Do jeito que</span>
+              <span class="line" data-widths="74">deve ser.</span>
+            </h2>
+          </div>
+          <div class="ritual__viewport">
+            <div class="ritual__track" data-ritual-track>
+              <article class="passo" data-passo>
+                <div class="passo__num" aria-hidden="true">01</div>
+                <div class="passo__art moldura"><div class="moldura__inner passo__canvas">
+                  <svg class="passo__svg" viewBox="0 0 200 200" aria-hidden="true">
+                    <g class="draw" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M38 62h82a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14H82l-24 20v-20H38a14 14 0 0 1-14-14V76a14 14 0 0 1 14-14Z"/>
+                      <path d="M92 132h52l22 18v-18h4a12 12 0 0 0 12-12V92a12 12 0 0 0-12-12h-24"/>
+                      <path d="M50 88h56M50 100h40"/>
+                    </g>
+                  </svg>
+                </div></div>
+                <div class="passo__txt">
+                  <h3 class="h3">Escuta</h3>
+                  <p>Antes da máquina, a conversa. Entendemos seu estilo, sua rotina e o que você quer ver no espelho.</p>
+                </div>
+              </article>
+              <article class="passo" data-passo>
+                <div class="passo__num" aria-hidden="true">02</div>
+                <div class="passo__art moldura"><div class="moldura__inner passo__canvas">
+                  <canvas class="passo__steam" data-steam aria-hidden="true"></canvas>
+                  <svg class="passo__svg" viewBox="0 0 200 200" aria-hidden="true">
+                    <g class="draw" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M40 150h120"/>
+                      <path d="M52 150v-34a26 26 0 0 1 26-26h44a26 26 0 0 1 26 26v34"/>
+                      <circle cx="78" cy="122" r="18"/><circle cx="78" cy="122" r="9"/>
+                      <path d="M96 104h42M96 122h46M96 140h46"/>
+                      <path d="M74 74c-6-8 6-12 0-22M100 70c-6-8 6-12 0-22M126 74c-6-8 6-12 0-22"/>
+                    </g>
+                  </svg>
+                </div></div>
+                <div class="passo__txt">
+                  <h3 class="h3">Toalha quente</h3>
+                  <p>O vapor abre os poros e desacelera o dia. É aqui que a correria fica do lado de fora.</p>
+                </div>
+              </article>
+              <article class="passo" data-passo>
+                <div class="passo__num" aria-hidden="true">03</div>
+                <div class="passo__art moldura"><div class="moldura__inner passo__canvas">
+                  <svg class="passo__svg" viewBox="0 0 200 200" aria-hidden="true">
+                    <g class="draw" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M84 104c-10-22-8-52 16-64 24 12 26 42 16 64Z"/>
+                      <path d="M92 90c2-14 4-26 8-40M108 90c-2-14-4-26-8-40"/>
+                      <path d="M82 104h36l-4 14H86Z"/>
+                      <path d="M88 118c-2 18-2 30 2 44a10 10 0 0 0 20 0c4-14 4-26 2-44"/>
+                      <path d="M126 150c10-4 24-4 34 2M132 162h22"/>
+                      <circle cx="150" cy="140" r="4"/><circle cx="160" cy="128" r="2.5"/><circle cx="140" cy="128" r="2"/>
+                    </g>
+                  </svg>
+                </div></div>
+                <div class="passo__txt">
+                  <h3 class="h3">Espuma artesanal</h3>
+                  <p>Preparada na hora, batida no pincel. O cuidado começa antes.</p>
+                </div>
+              </article>
+              <article class="passo" data-passo>
+                <div class="passo__num" aria-hidden="true">04</div>
+                <div class="passo__art moldura"><div class="moldura__inner passo__canvas">
+                  <svg class="passo__svg" viewBox="0 0 200 200" aria-hidden="true">
+                    <g class="draw" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M34 112 112 70l10 12-74 46Z"/>
+                      <path d="M34 112c-4 6-2 12 4 14l10-2"/>
+                      <circle cx="124" cy="78" r="6"/>
+                      <path d="M128 82c10 14 26 30 40 38a8 8 0 0 1-8 12c-16-6-32-22-42-38"/>
+                      <path d="M150 112l8 8"/>
+                      <path d="M40 154h64M120 154h40" stroke-dasharray="2 10"/>
+                    </g>
+                  </svg>
+                </div></div>
+                <div class="passo__txt">
+                  <h3 class="h3">Navalha &amp; acabamento</h3>
+                  <p>Precisão no traço, pezinho alinhado e o acabamento que virou assinatura: Padrão Tazz.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="wrap ritual__progress" aria-hidden="true">
+            <span class="barra-listrada"><i class="barra-listrada__fill" data-ritual-bar></i><i class="barra-listrada__b"></i><i class="barra-listrada__r"></i></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- S5 CARDÁPIO -->
+      <section class="cardapio section" id="servicos" data-theme="claro" data-label="Serviços">
+        <div class="madeira-strip" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="cardapio__head">
+            <div class="cardapio__title">
+              <div class="pendente-slot pendente-slot--dark" data-pendente></div>
+              <span class="eyebrow" data-reveal>Serviços &amp; valores</span>
+              <h2 class="display display--xl" data-stretch>
+                <span class="line" data-widths="70">O cardápio</span>
+                <span class="line" data-widths="70">da casa.</span>
+              </h2>
+            </div>
+            <p class="body-l cardapio__intro" data-reveal>Valores por profissional. Atendimento com hora marcada, do corte rápido ao ritual completo com toalha quente.</p>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Categorias de serviço" data-tabs></div>
+          <div class="cardapio__table" data-cardapio aria-live="polite"></div>
+
+          <div class="cardapio__foot">
+            <p class="cardapio__pay"><span class="eyebrow">Pagamento</span> PIX, dinheiro, boleto, crédito e débito (Visa, Master, Elo, Hipercard, Amex).</p>
+            <p class="cardapio__note serif">Valores podem mudar. Confirme no agendamento.</p>
+            <a class="btn btn--ink" href="/agendar-v2/" data-magnetic data-cursor-label="Agendar" data-link="agendar">
+              <span class="mini-stripes" aria-hidden="true"><i></i><i></i></span>
+              <span class="btn__text">Agendar horário</span><span class="btn__fill" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- S6 EQUIPE -->
+      <section class="equipe section" id="equipe" data-theme="escuro" data-label="Equipe">
+        <div class="wrap">
+          <div class="equipe__head">
+            <span class="eyebrow" data-reveal>A equipe</span>
+            <h2 class="display display--xl" data-stretch>
+              <span class="line" data-widths="72">Cada cadeira</span>
+              <span class="line" data-widths="72">tem uma história.</span>
+            </h2>
+          </div>
+          <div class="equipe__grid" data-equipe></div>
+          <div class="bastidores">
+            <p class="eyebrow bastidores__title" data-reveal>Bastidores · quem faz a casa girar</p>
+            <div class="bastidores__grid" data-bastidores></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S7 PEQUENOS CLIENTES -->
+      <section class="pequenos section" id="pequenos" data-theme="verde" data-label="Pequenos">
+        <div class="pequenos__floor" aria-hidden="true"><div class="pequenos__checker" data-checker></div></div>
+        <div class="wrap pequenos__grid">
+          <div class="pequenos__main">
+            <span class="eyebrow" data-reveal>Infantil</span>
+            <h2 class="display display--xl pequenos__title" data-bounce>
+              <span class="line">Pequenos</span>
+              <span class="line">no tamanho.</span>
+              <span class="line pequenos__title-alt">Gigantes</span>
+              <span class="line pequenos__title-alt">no estilo.</span>
+            </h2>
+          </div>
+          <div class="pequenos__side">
+            <blockquote class="quote pequenos__quote" data-reveal>
+              <svg class="pequenos__stars" viewBox="0 0 120 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path class="draw" d="M12 2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 16.9 6.1 20l1.2-6.5L2.5 8.9l6.6-.9Z"/><path class="draw" d="M36 2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L36 16.9 30.1 20l1.2-6.5-4.8-4.6 6.6-.9Z"/><path class="draw" d="M60 2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L60 16.9 54.1 20l1.2-6.5-4.8-4.6 6.6-.9Z"/><path class="draw" d="M84 2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L84 16.9 78.1 20l1.2-6.5-4.8-4.6 6.6-.9Z"/><path class="draw" d="M108 2l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.1-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9Z"/></g></svg>
+              <p>“Foi a primeira vez que meu filho não chorou para cortar o cabelo.”</p>
+              <cite class="eyebrow">Depoimento de cliente</cite>
+            </blockquote>
+            <p class="body-l" data-reveal>Corte infantil com tempo, paciência e brincadeira. Tem criança que chega olhando tudo e sai querendo saber quando vai voltar. O Emerson é especialista no atendimento de crianças autistas: o momento do corte vira algo leve, seguro e confortável.</p>
+            <ul class="chips" data-reveal>
+              <li class="chip">Corte infantil a partir de R$ 60</li>
+              <li class="chip">Atendimento para crianças autistas</li>
+              <li class="chip">Hora marcada, sem espera</li>
+            </ul>
+            <div class="pequenos__ctas" data-reveal>
+              <a class="btn btn--paper" href="/agendar-v2/?servico=corte-infantil" data-magnetic data-cursor-label="Agendar">
+                <span class="mini-stripes" aria-hidden="true"><i></i><i></i></span>
+                <span class="btn__text">Agendar o corte do pequeno</span><span class="btn__fill" aria-hidden="true"></span>
+              </a>
+            </div>
+          </div>
+          <div class="pequenos__frames" aria-hidden="true">
+            <div class="quadro quadro--salvia pequenos__frame pequenos__frame--a" data-swing><div class="quadro__inner slot-vazio"><span class="slot-vazio__icon">✂</span><span class="slot-vazio__txt">Foto do pequeno<br><small>com autorização dos pais</small></span></div></div>
+            <div class="quadro quadro--madeira pequenos__frame pequenos__frame--b" data-swing><div class="quadro__inner slot-vazio"><span class="slot-vazio__icon">★</span><span class="slot-vazio__txt">Primeiro corte<br><small>com autorização dos pais</small></span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S8 A PAREDE -->
+      <section class="parede section" id="parede" data-theme="escuro" data-label="A Parede">
+        <div class="wrap parede__head">
+          <div>
+            <span class="eyebrow" data-reveal>A parede</span>
+            <h2 class="display display--xl" data-stretch>
+              <span class="line" data-widths="72">A casa</span>
+              <span class="line" data-widths="72">em quadros.</span>
+            </h2>
+          </div>
+          <p class="serif parede__hint" data-reveal><span class="parede__hint-desk">Arraste para explorar a parede. Clique num quadro para ampliar.</span><span class="parede__hint-mob">Toque num quadro para ampliar.</span></p>
+        </div>
+        <div class="parede__viewport" data-parede-viewport data-cursor-label="Arraste">
+          <div class="parede__wall" data-parede-wall></div>
+        </div>
+        <div class="wrap parede__foot">
+          <a class="link-listrado" href="https://www.instagram.com/tazzsocialclub/" target="_blank" rel="noopener">Mais no Instagram @tazzsocialclub ↗</a>
+        </div>
+      </section>
+
+      <!-- S9 AS VOZES -->
+      <section class="vozes section" id="vozes" data-theme="escuro" data-label="Avaliações">
+        <div class="wrap vozes__grid">
+          <div class="vozes__score">
+            <span class="vozes__nota display" data-reveal>5,0</span>
+            <svg class="vozes__stars" viewBox="0 0 160 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path class="draw draw--fill" d="M15 2l3.6 7.4 8.2 1.2-5.9 5.8 1.4 8.1L15 20.6l-7.3 3.9 1.4-8.1-5.9-5.8 8.2-1.2Z"/><path class="draw draw--fill" d="M47 2l3.6 7.4 8.2 1.2-5.9 5.8 1.4 8.1L47 20.6l-7.3 3.9 1.4-8.1-5.9-5.8 8.2-1.2Z"/><path class="draw draw--fill" d="M79 2l3.6 7.4 8.2 1.2-5.9 5.8 1.4 8.1L79 20.6l-7.3 3.9 1.4-8.1-5.9-5.8 8.2-1.2Z"/><path class="draw draw--fill" d="M111 2l3.6 7.4 8.2 1.2-5.9 5.8 1.4 8.1-7.3-3.9-7.3 3.9 1.4-8.1-5.9-5.8 8.2-1.2Z"/><path class="draw draw--fill" d="M143 2l3.6 7.4 8.2 1.2-5.9 5.8 1.4 8.1-7.3-3.9-7.3 3.9 1.4-8.1-5.9-5.8 8.2-1.2Z"/></g></svg>
+            <p class="vozes__count"><b data-count-to="828">828</b> avaliações no Google</p>
+          </div>
+          <div class="vozes__title">
+            <span class="eyebrow" data-reveal>As vozes</span>
+            <h2 class="display display--l" data-stretch>
+              <span class="line" data-widths="72">Cliente não é quem</span>
+              <span class="line" data-widths="72">passa pela Tazz.</span>
+              <span class="line vozes__accent" data-widths="72">É quem volta.</span>
+            </h2>
+          </div>
+        </div>
+        <div class="marquee" data-marquee data-speed="38"><div class="marquee__track" data-marquee-track></div></div>
+        <div class="marquee marquee--tags" data-marquee data-speed="-28"><div class="marquee__track" data-marquee-tags></div></div>
+        <div class="wrap vozes__ctas" data-reveal>
+          <a class="link-listrado" href="https://www.google.com/search?q=Barbearia+Tazz+Social+Club+Paranagu%C3%A1" target="_blank" rel="noopener">Ler as avaliações no Google ↗</a>
+        </div>
+      </section>
+
+      <!-- S10 TAZZ EXPERIENCE -->
+      <section class="experience section" id="experience" data-theme="escuro" data-label="Experience">
+        <div class="experience__stage" data-experience-stage>
+          <div class="experience__beams" aria-hidden="true">
+            <i class="beam beam--1" data-beam></i><i class="beam beam--2" data-beam></i><i class="beam beam--3" data-beam></i>
+          </div>
+          <div class="experience__haze" aria-hidden="true"></div>
+          <div class="wrap experience__content">
+            <span class="eyebrow" data-reveal>Tazz Experience</span>
+            <h2 class="display display--xl" data-stretch>
+              <span class="line" data-widths="76">A Tazz vai</span>
+              <span class="line" data-widths="76">até você.</span>
+            </h2>
+            <p class="body-l experience__text" data-reveal>Nosso jeito de receber, onde estivermos. Levamos a experiência Tazz para shows, eventos corporativos e festas: estação completa, equipe e o Padrão Tazz.</p>
+            <div class="experience__ctas" data-reveal>
+              <a class="btn btn--paper" href="https://wa.me/5541998037006?text=Ol%C3%A1%2C%20Tazz!%20Quero%20levar%20a%20Tazz%20Experience%20para%20o%20meu%20evento." target="_blank" rel="noopener" data-magnetic data-cursor-label="WhatsApp" data-link="whatsapp">
+                <span class="mini-stripes" aria-hidden="true"><i></i><i></i></span>
+                <span class="btn__text">Levar a Tazz para o meu evento</span><span class="btn__fill" aria-hidden="true"></span>
+              </a>
+            </div>
+          </div>
+          <div class="experience__onde">
+            <p class="eyebrow wrap">Onde a Tazz já esteve</p>
+            <div class="marquee marquee--outline" data-marquee data-speed="30"><div class="marquee__track" data-marquee-events></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S11 COMODIDADES -->
+      <section class="comodidades section" id="comodidades" data-theme="tijolo" data-label="Comodidades">
+        <div class="comodidades__bg" aria-hidden="true"></div>
+        <div class="wrap">
+          <span class="eyebrow comodidades__eyebrow" data-reveal>A casa oferece</span>
+          <ul class="comodidades__list" data-comodidades>
+            <li class="comodidade"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="draw" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="14" rx="3"/><path d="M10 19h28M14 30c0 4-3 4-3 8M24 30c0 4-3 4-3 8M34 30c0 4-3 4-3 8"/></g></svg><h3>Climatizado</h3><p>Ar-condicionado o ano inteiro.</p></li>
+            <li class="comodidade"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="draw" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8h24l-3 26a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3Z"/><path d="M14 18h20M24 37v4M18 41h12"/></g></svg><h3>Bar</h3><p>Uma bebida enquanto você espera.</p></li>
+            <li class="comodidade"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="draw" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30l3-10a4 4 0 0 1 4-3h18a4 4 0 0 1 4 3l3 10v8H8Z"/><circle cx="15" cy="32" r="2.5"/><circle cx="33" cy="32" r="2.5"/><path d="M8 38v4M40 38v4"/></g></svg><h3>Estacionamento</h3><p>Chegue e estacione com tranquilidade.</p></li>
+            <li class="comodidade"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="draw" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="25" r="15"/><path d="M24 16v9l6 4M20 6h8"/></g></svg><h3>Hora marcada</h3><p>Sem fila, sem espera.</p></li>
+            <li class="comodidade"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="draw" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="15" r="7"/><path d="M12 42c0-8 5-14 12-14s12 6 12 14"/><path d="M18 13c2-4 10-4 12 0"/></g></svg><h3>Infantil</h3><p>Inclusive crianças autistas.</p></li>
+            <li class="comodidade"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="draw" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="24" rx="3"/><path d="M6 19h36M12 29h8"/></g></svg><h3>PIX e cartões</h3><p>Crédito, débito, PIX, boleto e dinheiro.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- S12 VISITE -->
+      <section class="visite section" id="visite" data-theme="escuro" data-label="Visite">
+        <div class="wrap">
+          <div class="visite__title">
+            <div class="pendente-slot" data-pendente></div>
+            <span class="eyebrow" data-reveal>Visite a casa</span>
+            <h2 class="display display--xl visite__h2">
+              <span class="visite__line" data-stretch><span class="line" data-widths="76">Senta que</span></span>
+              <span class="visite__chairs" data-visite-chairs>
+                <span class="visite__chair moldura"><span class="moldura__inner"><img data-slot="visiteCadeira1" alt="Cadeira de couro da Tazz" loading="lazy" /></span></span>
+                <span class="visite__chair moldura"><span class="moldura__inner"><img data-slot="visiteCadeira2" alt="Cadeira de couro da Tazz" loading="lazy" /></span></span>
+                <span class="visite__chair moldura"><span class="moldura__inner"><img data-slot="visiteCadeira3" alt="Cadeira de couro da Tazz" loading="lazy" /></span></span>
+              </span>
+              <span class="visite__line" data-stretch><span class="line" data-widths="76">a casa é sua.</span></span>
+            </h2>
+            <a class="btn btn--paper visite__cta" href="/agendar-v2/" data-magnetic data-cursor-label="Agendar" data-reveal data-link="agendar">
+              <span class="mini-stripes" aria-hidden="true"><i></i><i></i></span>
+              <span class="btn__text">Agendar horário</span><span class="btn__fill" aria-hidden="true"></span>
+            </a>
+          </div>
+
+          <div class="visite__info">
+            <div class="visite__col" data-reveal>
+              <span class="serif visite__label">Endereço</span>
+              <address>Av. Gov. Bento Munhoz da Rocha Neto, 43<br>Vila Itiberê · Paranaguá – PR<br>83209-000</address>
+              <a class="link-listrado" href="https://www.google.com/maps/search/?api=1&query=Barbearia%20Tazz%20Social%20Club%20Paranagu%C3%A1" target="_blank" rel="noopener">Como chegar ↗</a>
+            </div>
+            <div class="visite__col" data-reveal>
+              <span class="serif visite__label">Horário</span>
+              <ul class="horario" data-horario></ul>
+              <span class="status" data-status><i class="status__dot"></i><span data-status-text>Horário</span></span>
+            </div>
+            <div class="visite__col" data-reveal>
+              <span class="serif visite__label">Contato</span>
+              <p><a href="https://wa.me/5541998037006" target="_blank" rel="noopener" data-link="whatsapp">WhatsApp (41) 99803-7006</a><br><a href="tel:+554137224183">Fixo (41) 3722-4183</a><br><a href="https://www.instagram.com/tazzsocialclub/" target="_blank" rel="noopener">Instagram @tazzsocialclub</a></p>
+            </div>
+            <a class="visite__map" href="https://www.google.com/maps/search/?api=1&query=Barbearia%20Tazz%20Social%20Club%20Paranagu%C3%A1" target="_blank" rel="noopener" data-reveal data-cursor-label="Mapa" aria-label="Abrir a localização no Google Maps">
+              <svg viewBox="0 0 400 260" aria-hidden="true" class="visite__map-svg">
+                <rect width="400" height="260" fill="#161617"/>
+                <g stroke="#2a2a2c" stroke-width="10" fill="none" stroke-linecap="round">
+                  <path d="M-10 70 C 120 60, 220 90, 410 60"/><path d="M-10 190 C 140 180, 260 200, 410 170"/>
+                  <path d="M90 -10 C 100 90, 80 170, 110 270"/><path d="M290 -10 C 270 100, 300 160, 280 270"/>
+                </g>
+                <g stroke="#232325" stroke-width="5" fill="none"><path d="M-10 130 L 410 120"/><path d="M190 -10 L 200 270"/><path d="M20 -10 L 60 270"/><path d="M350 -10 L 370 270"/></g>
+                <path d="M-10 128 L 410 118" stroke="#3a3a3d" stroke-width="14" fill="none"/>
+                <text x="16" y="112" fill="#6f7766" font-family="Montserrat, sans-serif" font-size="9" letter-spacing="2">AV. GOV. BENTO MUNHOZ DA ROCHA NETO</text>
+                <g transform="translate(200 122)"><circle r="26" fill="#f3c98b" opacity=".12"/><circle r="14" fill="#f3c98b" opacity=".18"/><rect x="-5" y="-34" width="10" height="34" rx="3" fill="#efe9df"/><path d="M-5 -30 5 -24M-5 -20 5 -14M-5 -10 5 -4" stroke="#d22630" stroke-width="3"/><circle r="4" fill="#efe9df"/></g>
+              </svg>
+              <span class="visite__map-cta eyebrow">Abrir no mapa ↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- S13 RODAPÉ -->
+    <footer class="rodape section" id="rodape" data-theme="escuro" data-label="Tazz">
+      <div class="wrap">
+        <p class="serif rodape__frase">Uma nova experiência para uma antiga tradição.</p>
+        <div class="rodape__word" data-footer-word aria-hidden="true"><span class="lt" data-w="52">T</span><span class="lt" data-w="58">A</span><span class="lt" data-w="104">Z</span><span class="lt" data-w="146">Z</span></div>
+        <span class="barra-listrada rodape__barra" aria-hidden="true"><i class="barra-listrada__fill" data-footer-bar></i><i class="barra-listrada__b"></i><i class="barra-listrada__r"></i></span>
+        <div class="rodape__bottom">
+          <span>© 2026 Tazz Social Club Ltda · Paranaguá – PR</span>
+          <nav class="rodape__links" aria-label="Redes e contato">
+            <a href="https://www.instagram.com/tazzsocialclub/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.facebook.com/tazzsocialclub/" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://wa.me/5541998037006" target="_blank" rel="noopener" data-link="whatsapp">WhatsApp</a>
+          </nav>
+          <button class="rodape__motion" type="button" data-motion-toggle>Pausar animações</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

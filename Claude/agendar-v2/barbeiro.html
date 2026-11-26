@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#121212" />
+  <meta name="robots" content="noindex" />
+  <title>Agenda da equipe · Tazz Social Club</title>
+  <link rel="icon" href="/favicon.svg" />
+</head>
+<body class="ag" data-tela="equipe">
+  <header class="topo">
+    <a class="marca" href="/" data-marca aria-label="Tazz Social Club — página inicial">
+      <strong>TAZZ</strong><span>SOCIAL<br />CLUB</span>
+    </a>
+    <span class="topo__titulo">Agenda da equipe</span>
+    <span class="topo__direita"><span class="selo-demo">Demo</span></span>
+  </header>
+  <div class="listras" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <main class="eq">
+    <div class="eq-cab">
+      <p class="sobretitulo"><span class="mini-listras" aria-hidden="true"><i></i><i></i></span> <span id="eq-sobre">Agenda do barbeiro</span></p>
+      <h1 id="eq-titulo">Agenda</h1>
+      <div class="chips eq-quem" id="eq-quem" role="group" aria-label="De quem é a agenda"></div>
+      <div class="abas" role="tablist" aria-label="Seção">
+        <button type="button" role="tab" class="aba" id="aba-agenda" data-aba="agenda" aria-selected="true" aria-controls="painel-agenda">Agenda</button>
+        <button type="button" role="tab" class="aba" id="aba-estatisticas" data-aba="estatisticas" aria-selected="false" aria-controls="painel-estatisticas" tabindex="-1">Estatísticas</button>
+        <button type="button" role="tab" class="aba" id="aba-ferramentas" data-aba="ferramentas" aria-selected="false" aria-controls="painel-ferramentas" tabindex="-1">Ferramentas<b class="aba__selo" hidden></b></button>
+      </div>
+    </div>
+
+    <section id="painel-agenda" role="tabpanel" aria-labelledby="aba-agenda">
+      <div class="dias" id="eq-dias" role="group" aria-label="Dias"></div>
+      <div class="eq-resumo" id="eq-resumo" aria-live="polite"></div>
+      <div class="eq-tempo" id="eq-tempo"><div class="carregando" style="padding: 12px" aria-label="Carregando agenda"><span></span><span></span><span></span><span></span></div></div>
+      <p class="eq-nota">
+        <strong>Na versão real:</strong> esta tela lê o Google Agenda da Tazz (com senha da equipe). O barbeiro também pode usar o próprio app do
+        Google Agenda — o aviso de novo horário chega como notificação do celular. Toque num atendimento que já passou para <strong>fechar</strong>
+        (atendido, extras, pagamento).
+      </p>
+    </section>
+
+    <section id="painel-estatisticas" class="est" role="tabpanel" aria-labelledby="aba-estatisticas" hidden></section>
+    <section id="painel-ferramentas" class="est" role="tabpanel" aria-labelledby="aba-ferramentas" hidden></section>
+  </main>
+
+  <div class="eq-acoes" id="eq-acoes">
+    <button type="button" class="botao botao--papel" id="bt-novo">+ Novo</button>
+  </div>
+
+  <dialog class="folha" id="folha" aria-labelledby="folha-titulo"></dialog>
+
+  <noscript>Ative o JavaScript para ver a agenda.</noscript>
+  <script type="module" src="/src/agenda-v2/barbeiro.js"></script>
+</body>
+</html>

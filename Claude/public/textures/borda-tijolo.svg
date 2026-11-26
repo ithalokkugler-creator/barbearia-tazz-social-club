@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="56" viewBox="0 0 512 56">
+  <!-- Máscara da borda de tijolos: preto = visível. Fileira de baixo inteira, fileira de cima com tijolos faltando. -->
+  <rect x="0" y="30" width="512" height="26" fill="#000"/>
+  <rect x="0" y="4" width="58" height="24" rx="2" fill="#000"/>
+  <rect x="192" y="4" width="122" height="24" rx="2" fill="#000"/>
+  <rect x="320" y="10" width="58" height="18" rx="2" fill="#000"/>
+  <rect x="448" y="4" width="64" height="24" rx="2" fill="#000"/>
+</svg>

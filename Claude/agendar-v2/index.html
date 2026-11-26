@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#121212" />
+  <meta name="robots" content="noindex" />
+  <title>Agendar horário · Tazz Social Club</title>
+  <link rel="icon" href="/favicon.svg" />
+</head>
+<body class="ag" data-tela="cliente">
+  <header class="topo">
+    <a class="marca" href="/" data-marca aria-label="Tazz Social Club — página inicial">
+      <strong>TAZZ</strong><span>SOCIAL<br />CLUB</span>
+    </a>
+    <span class="topo__titulo">Agendamento</span>
+    <a class="topo__link" id="topo-link" href="https://wa.me/5541998037006" target="_blank" rel="noopener">Falar com a Kelly</a>
+  </header>
+  <div class="listras" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <main class="ag-main">
+    <div id="modo-recepcao" class="faixa-recepcao" hidden>Modo recepção · marcando para um cliente</div>
+
+    <section class="ag-intro" id="intro">
+      <p class="sobretitulo"><span class="mini-listras" aria-hidden="true"><i></i><i></i></span> Reserve sua cadeira</p>
+      <h1>Agende seu<br />horário<span class="ponto">.</span></h1>
+      <p class="ag-intro__texto">Escolha o barbeiro, o serviço e o horário. Leva menos de um minuto, sem cadastro.</p>
+      <div id="meus"></div>
+    </section>
+
+    <div class="ag-grade" id="fluxo">
+      <ol class="passos" id="passos">
+        <li class="passo" data-passo="1" id="passo-1">
+          <header class="passo__topo">
+            <span class="passo__num">1</span>
+            <div><h2 class="passo__titulo" tabindex="-1">Com quem?</h2><p class="passo__escolha" data-escolha></p></div>
+            <button type="button" class="passo__trocar" data-trocar="1">Trocar</button>
+          </header>
+          <div class="passo__corpo" data-corpo></div>
+        </li>
+        <li class="passo" data-passo="2" id="passo-2">
+          <header class="passo__topo">
+            <span class="passo__num">2</span>
+            <div><h2 class="passo__titulo" tabindex="-1">O que vamos fazer?</h2><p class="passo__escolha" data-escolha></p></div>
+            <button type="button" class="passo__trocar" data-trocar="2">Trocar</button>
+          </header>
+          <div class="passo__corpo" data-corpo></div>
+        </li>
+        <li class="passo" data-passo="3" id="passo-3">
+          <header class="passo__topo">
+            <span class="passo__num">3</span>
+            <div><h2 class="passo__titulo" tabindex="-1">Quando?</h2><p class="passo__escolha" data-escolha></p></div>
+            <button type="button" class="passo__trocar" data-trocar="3">Trocar</button>
+          </header>
+          <div class="passo__corpo" data-corpo></div>
+        </li>
+        <li class="passo" data-passo="4" id="passo-4">
+          <header class="passo__topo">
+            <span class="passo__num">4</span>
+            <div><h2 class="passo__titulo" tabindex="-1">Seus dados</h2><p class="passo__escolha" data-escolha></p></div>
+          </header>
+          <div class="passo__corpo" data-corpo></div>
+        </li>
+      </ol>
+
+      <aside class="resumo" id="resumo" aria-label="Resumo do agendamento"></aside>
+    </div>
+
+    <section class="final" id="final" hidden></section>
+  </main>
+
+  <div class="barra" id="barra" hidden></div>
+
+  <footer class="rodape">
+    <strong>TAZZ SOCIAL CLUB</strong>
+    <span>Demonstração · horários fictícios · nada do que você digitar sai deste aparelho.</span>
+  </footer>
+
+  <noscript>Ative o JavaScript para agendar.</noscript>
+  <script type="module" src="/src/agenda-v2/cliente.js"></script>
+</body>
+</html>

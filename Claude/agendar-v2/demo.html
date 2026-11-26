@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#121212" />
+  <meta name="robots" content="noindex" />
+  <title>Demonstração do agendamento · Tazz Social Club</title>
+  <link rel="icon" href="/favicon.svg" />
+</head>
+<body class="ag palco" data-tela="palco">
+  <header class="topo">
+    <a class="marca" href="/" aria-label="Tazz Social Club — página inicial"><strong>TAZZ</strong><span>SOCIAL<br />CLUB</span></a>
+    <span class="topo__titulo">Demonstração do agendamento</span>
+    <span class="topo__direita"><span class="selo-demo">Sem conexão com o Google</span></span>
+  </header>
+  <div class="listras" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <main class="palco-main">
+    <section class="palco-guia">
+      <p class="sobretitulo"><span class="mini-listras" aria-hidden="true"><i></i><i></i></span> Como funcionaria</p>
+      <h1>O cliente marca. O barbeiro fica sabendo<span class="ponto">.</span></h1>
+      <p>Dois celulares ligados à mesma agenda. Tudo o que um faz aparece no outro na hora, como no sistema real com o Google Agenda.</p>
+      <p class="roteiro__aviso"><strong>Faça em dia útil, depois das 10h.</strong> O “fechar” só aparece depois que o atendimento começa (aos domingos a casa fecha), e o “em cima da hora” precisa de um horário livre entre 1 h e 2 h à frente.</p>
+      <ol class="roteiro">
+        <li><span>No <strong>celular do cliente</strong>, marque um <strong>Corte + barba com o Ian</strong>.</span></li>
+        <li><span>O aviso chega no <strong>celular do Ian</strong> e o horário entra na agenda dele.</span></li>
+        <li><span>No celular do Ian, toque em <strong>+ Novo</strong> e depois em <strong>Bloquear horário</strong>.</span></li>
+        <li><span>Volte ao cliente: esses horários <strong>sumiram</strong>.</span></li>
+        <li><span>Cancele pelo <strong>bilhete</strong>: a vaga volta para o Ian.</span></li>
+        <li><span>Troque o celular da direita para <strong>Recepção</strong> e veja a visão da Kelly.</span></li>
+        <li><span>Toque num atendimento de hoje marcado <strong>fechar</strong> → <strong>Atendido</strong>, adicione um <strong>extra</strong> (ex.: sobrancelha) e o pagamento.</span></li>
+        <li><span>Abra a aba <strong>Estatísticas</strong>: faturamento do mês, por barbeiro, serviços, extras e horários de pico.</span></li>
+        <li><span>No primeiro atendimento do dia de um barbeiro (ex.: <strong>Igor N.</strong> com o Ian, que está na visita da cortesia), toque em <strong>Atendido</strong>, depois em <strong>Aplicar cortesia</strong>, deixe uma <strong>gorjeta</strong> e <strong>divida o pagamento</strong>. Depois toque em <strong>Pedir avaliação</strong>.</span></li>
+        <li><span>Na Recepção, abra <strong>Ferramentas</strong>: <strong>clientes sumidos</strong> com a mensagem pronta, <strong>estoque</strong> e o <strong>resumo do mês</strong>. Em <strong>Estatísticas</strong> veja a <strong>meta do mês</strong> e a <strong>comissão</strong>.</span></li>
+      </ol>
+      <button type="button" class="botao botao--linha" id="reiniciar">Reiniciar demonstração</button>
+      <a class="botao botao--linha" href="/agendar-v2/" target="_blank" rel="noopener">Abrir só a tela do cliente ↗</a>
+    </section>
+
+    <section>
+      <div class="abas-palco" role="tablist" aria-label="Qual celular ver">
+        <button type="button" class="chip" role="tab" data-ver="cliente" aria-selected="true">Cliente</button>
+        <button type="button" class="chip" role="tab" data-ver="equipe" aria-selected="false">Barbeiro<b hidden></b></button>
+      </div>
+      <div class="celulares" id="celulares" data-ver="cliente">
+        <div class="celular" data-cel="cliente">
+          <div class="celular__rot">Celular do cliente</div>
+          <div class="celular__moldura"><div class="celular__tela"><iframe id="if-cliente" title="Celular do cliente" src="/agendar-v2/?embed=1"></iframe></div></div>
+        </div>
+        <div class="celular" data-cel="equipe">
+          <label class="celular__rot">Celular do
+            <select id="sel-equipe">
+              <option value="ian">Ian</option><option value="lucas">Lucas</option><option value="emerson">Emerson</option><option value="herivelto">Herivelto</option><option value="recepcao">Recepção (Kelly)</option>
+            </select>
+          </label>
+          <div class="celular__moldura"><div class="celular__tela"><iframe id="if-equipe" title="Celular do barbeiro" src="/agendar-v2/barbeiro.html?quem=ian&embed=1"></iframe></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/agenda-v2/demo.js"></script>
+</body>
+</html>

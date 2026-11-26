@@ -1,0 +1,75 @@
+/* =========================================================
+   TOKENS — Tazz Social Club ("A Casa Acende")
+   Cores extraídas da foto do salão e do logo.
+   ========================================================= */
+:root {
+  /* Paleta */
+  --preto-parede: #121212;
+  --preto-fundo: #0b0b0b;
+  --carvao: #1b1b1d;
+  --grafite: #2a2a2c;
+  --papel: #efe9df;
+  --papel-70: rgba(239, 233, 223, 0.7);
+  --papel-45: rgba(239, 233, 223, 0.45);
+  --papel-20: rgba(239, 233, 223, 0.2);
+  --tijolo: #b4835f;
+  --tijolo-escuro: #7e5640;
+  --couro: #9a5230;
+  --salvia: #6f7766;
+  --salvia-claro: #848c79;
+  --salvia-escuro: #4f5648;
+  --verde-pendente: #2e4b3c;
+  --madeira: #4a2f20;
+  --luz-ambar: #f3c98b;
+  --listra-vermelha: #d22630;
+  --listra-azul: #1f3a93;
+
+  /* Hairlines (as tábuas do teto) */
+  --hair: rgba(239, 233, 223, 0.055);
+  --hair-claro: rgba(18, 18, 18, 0.08);
+
+  /* Tipografia */
+  --f-display: 'Anybody Variable', 'Arial Narrow', Impact, sans-serif;
+  --f-label: 'Montserrat', system-ui, sans-serif;
+  --f-body: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-serif: 'Instrument Serif', Georgia, serif;
+
+  --fs-hero: clamp(64px, 16.5vw, 292px);
+  --fs-xl: clamp(50px, 9.2vw, 164px);
+  --fs-l: clamp(38px, 6.2vw, 104px);
+  --fs-h3: clamp(24px, 2.4vw, 38px);
+  --fs-body-l: clamp(18px, 1.45vw, 22px);
+  --fs-body: clamp(16px, 1.1vw, 17px);
+  --fs-eyebrow: 12px;
+
+  /* Layout */
+  --margin: clamp(20px, 3.2vw, 52px);
+  --max: 1680px;
+  --sec-pad: clamp(104px, 13vw, 210px);
+  --header-h: 76px;
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --dur-micro: 0.32s;
+
+  /* Camadas */
+  --z-menu: 1;
+  --z-app: 2;
+  --z-frame: 3;
+  --z-float: 40;
+  --z-hud: 50;
+  --z-drawer: 60;
+  --z-lightbox: 70;
+  --z-stripes: 9000;
+  --z-grain: 9500;
+  --z-cursor: 9800;
+  --z-loader: 10000;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-h: 62px;
+    --fs-eyebrow: 11px;
+  }
+}
