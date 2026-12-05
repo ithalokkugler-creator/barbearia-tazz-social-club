@@ -121,10 +121,37 @@ export function initMenu() {
   });
 }
 
+// ---------- Endereço e foco ----------
+// O título da seção recebe o foco (sem rolar), para o teclado continuar dali.
+function focusSection(target) {
+  const el = $('h2', target) || target;
+  if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+  el.classList.add('is-focus-target');
+  el.focus({ preventScroll: true });
+}
+
+function jumpNow(target) {
+  if (lenis) lenis.scrollTo(target, { immediate: true, force: true });
+  else window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY);
+  ScrollTrigger.update();
+}
+
+// Chegada por /#servicos e botões Voltar/Avançar do navegador
+export function initHashNav() {
+  const go = () => {
+    const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (target) { jumpNow(target); focusSection(target); }
+    else if (!location.hash) jumpNow(document.body);
+  };
+  window.addEventListener('popstate', go);
+  if (location.hash.length > 1) requestAnimationFrame(go);
+}
+
 // ---------- Transição "listras do poste" ----------
 export function navigate(hash, word = 'Tazz', beforeJump) {
   const target = $(hash);
   if (!target) return;
+  if (location.hash !== hash) history.pushState(null, '', hash);
   const wrap = $('[data-stripes]');
   const bands = $$('.stripes-transition__band', wrap);
   const black = $('.stripes-transition__black', wrap);
@@ -132,9 +159,8 @@ export function navigate(hash, word = 'Tazz', beforeJump) {
 
   const jump = async () => {
     await beforeJump?.();
-    if (lenis) lenis.scrollTo(target, { immediate: true, force: true });
-    else window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY);
-    ScrollTrigger.update();
+    jumpNow(target);
+    focusSection(target);
   };
 
   if (!env.motion) { jump(); return; }

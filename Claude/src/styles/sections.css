@@ -971,3 +971,106 @@
   .historia__title { padding-top: 128px; }
   .historia .pendente-slot { top: 0; height: 116px; }
 }
+
+/* ---------- Ajustes da auditoria de UI/UX (05/12) ---------- */
+/* 05 · título de destino recebe foco sem contorno para quem usa mouse */
+[tabindex='-1']:focus:not(:focus-visible) { outline: none; }
+
+/* 06 · História no celular: título e texto antes da foto */
+@media (max-width: 767px) {
+  .historia__labels { order: 0; }
+  .historia__title { order: 1; }
+  .historia__text { order: 2; }
+  .historia__media { order: 3; }
+}
+
+/* 07 · Ritual: etapas clicáveis acima da barra */
+.ritual__steps { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-bottom: 14px; }
+.ritual__steps button {
+  font: 700 11px/1 var(--f-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--papel-45);
+  padding: 8px 0;
+  transition: color 0.3s;
+}
+.ritual__steps button span { color: var(--tijolo); margin-right: 6px; }
+.ritual__steps button:hover, .ritual__steps button[aria-current='step'] { color: var(--papel); }
+.no-motion .ritual__viewport { overflow-x: auto; scrollbar-width: thin; }
+
+/* 08–12 · Cardápio */
+.cardapio__hint { color: rgba(18, 18, 18, 0.62); margin: -6px 0 18px; }
+.cardapio__hint-mob { display: none; }
+a.c-cell, a.c-unico { position: relative; border-radius: 2px; transition: background-color 0.25s; }
+a.c-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; }
+a.c-cell .c-price { border-bottom: 1px solid rgba(154, 82, 48, 0.45); }
+a.c-cell:hover, a.c-cell:focus-visible, a.c-unico:hover, a.c-unico:focus-visible { background: rgba(154, 82, 48, 0.12); }
+.c-go { font: 700 9.5px/1 var(--f-label); letter-spacing: 0.18em; text-transform: uppercase; color: var(--couro); opacity: 0; transition: opacity 0.25s; }
+a.c-cell:hover .c-go, a.c-cell:focus-visible .c-go { opacity: 1; }
+.c-cell--consult .c-consult { border-bottom: 1px dashed rgba(18, 18, 18, 0.35); }
+a.c-unico { padding: 8px 10px; }
+a.c-unico .c-price { border-bottom: 1px solid rgba(154, 82, 48, 0.45); }
+a.c-unico .c-go { opacity: 1; }
+@media (max-width: 860px) {
+  .cardapio__hint-desk { display: none; }
+  .cardapio__hint-mob { display: inline; }
+  /* 09 · todas as categorias visíveis, em até duas linhas */
+  .tabs { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; scroll-snap-type: none; gap: 6px; }
+  .tab { padding: 12px 14px 11px; letter-spacing: 0.14em; font-size: 11px; }
+  /* 08 · nome em cima, preço embaixo: o valor nunca é cortado */
+  .c-cell, a.c-cell { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 6px; padding: 10px 12px; background: rgba(18, 18, 18, 0.04); border: 1px solid rgba(18, 18, 18, 0.1); }
+  .c-cell::before { line-height: 1.25; }
+  .c-go { opacity: 1; }
+  a.c-unico { flex-wrap: wrap; row-gap: 6px; padding: 10px 12px; background: rgba(18, 18, 18, 0.04); border: 1px solid rgba(18, 18, 18, 0.1); }
+  a.c-unico .c-go { flex-basis: 100%; }
+}
+
+/* 13–14 · Equipe no celular: os quatro em grade 2×2, sem faixa lateral escondida */
+@media (max-width: 767px) {
+  .equipe__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+    padding-top: 10px;
+    gap: 40px 14px;
+  }
+  .barbeiro { gap: 12px; }
+  .barbeiro__frame { aspect-ratio: 4 / 5; }
+  .monograma__letra { font-size: 84px; }
+  .barbeiro__plate { bottom: 10px; font-size: 10px; }
+  .barbeiro__name { font-size: 21px; }
+  .barbeiro__esp { font-size: 13.5px; margin-top: 6px; }
+  .barbeiro__actions { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .barbeiro__actions .link-listrado { font-size: 11px; }
+}
+
+/* 16 · Quadros infantis viram placas decorativas, sem instrução interna */
+.pequenos__frames .slot-vazio__txt { text-transform: none; letter-spacing: 0.02em; font: 600 italic 19px/1.2 var(--f-serif); color: var(--papel); }
+.pequenos__frames .slot-vazio__txt small { font-size: 14px; margin-top: 6px; }
+.pequenos__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
+
+/* 18 · Galeria no celular mostra os 13 quadros */
+@media (max-width: 767px) {
+  .parede__wall .quadro:nth-child(n + 9) { display: block; }
+}
+
+/* 19 · Botão de pausa ao lado dos letreiros */
+.marquee-pause {
+  display: inline-flex; align-items: center; gap: 10px;
+  font: 700 11px/1 var(--f-label); letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--papel-70); padding: 10px 0;
+}
+.marquee-pause:hover { color: var(--papel); }
+.marquee-pause__icon { width: 10px; height: 12px; border-inline: 3px solid currentColor; }
+.marquee-pause[aria-pressed='true'] .marquee-pause__icon { border: 0; border-left: 10px solid currentColor; border-block: 6px solid transparent; width: 0; height: 0; }
+.vozes__ctas { justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px 28px; }
+.experience__onde-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 14px; }
+.experience__onde-head .eyebrow { margin-bottom: 0; }
+
+/* 21–22 · Visite */
+.visite__obs { font-size: 13.5px; line-height: 1.5; color: var(--papel-45); max-width: 30ch; }
+.visite__obs a { color: var(--papel-70); text-decoration: underline; text-underline-offset: 3px; }
+.visite__map-tag { position: absolute; right: 12px; top: 12px; color: var(--papel-45); font-size: 9px; }

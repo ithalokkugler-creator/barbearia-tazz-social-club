@@ -33,8 +33,10 @@ function initHeader() {
       onToggle: (self) => self.isActive && float && (float.dataset.theme = sec.dataset.theme),
     });
   });
-  // Esconde ao descer, mostra ao subir
+  // Esconde ao descer, mostra ao subir — e volta sozinho quando a pessoa para de rolar,
+  // para o menu estar à mão durante a leitura.
   let lastY = 0;
+  let idle = 0;
   ScrollTrigger.create({
     start: 0,
     end: 'max',
@@ -44,8 +46,13 @@ function initHeader() {
       if (y > window.innerHeight * 0.6 && y > lastY + 4) hud.classList.add('is-hidden');
       else if (y < lastY - 4 || y < 80) hud.classList.remove('is-hidden');
       lastY = y;
+      hud.classList.toggle('is-scrolled', y > window.innerHeight * 0.6);
+      clearTimeout(idle);
+      idle = setTimeout(() => hud.classList.remove('is-hidden'), 900);
     },
   });
+  // Foco de teclado dentro do header também o traz de volta
+  hud.addEventListener('focusin', () => hud.classList.remove('is-hidden'));
 }
 
 // ---------- Status "Aberto agora" (fuso de São Paulo) ----------
@@ -106,6 +113,17 @@ function initFloat() {
     },
   });
   float.classList.add('is-hidden');
+  // Some quando um botão "Agendar" da própria seção está na tela (evita dois botões juntos
+  // e não cobre o fim do cardápio).
+  const locais = $$('main a.btn[href^="/agendar-v2/"]').filter((a) => !a.closest('.hero'));
+  const visiveis = new Set();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target)));
+    const perto = visiveis.size > 0;
+    float.classList.toggle('is-near', perto);
+    bar?.classList.toggle('is-near', perto);
+  }, { rootMargin: '0px 0px 12% 0px' });
+  locais.forEach((a) => io.observe(a));
   // Selo gira com o scroll
   if (env.motion && selo) {
     const svg = $('.selo__svg', selo);

@@ -7,8 +7,13 @@ export function runLoader({ onReveal, onDone }) {
   const root = document.documentElement;
   const loader = $('#loader');
   const live = $('[data-loader-live]');
+  const skipBtn = $('[data-loader-skip]');
+  let finished = false;
 
   const finish = () => {
+    if (finished) return;
+    finished = true;
+    skipBtn?.remove();
     root.classList.remove('is-loading');
     sessionStorage.setItem('tazz:visitou', '1');
     if (live) live.textContent = 'Página carregada.';
@@ -17,6 +22,7 @@ export function runLoader({ onReveal, onDone }) {
 
   if (!env.motion || !loader) {
     loader?.remove();
+    skipBtn?.remove();
     onReveal?.();
     finish();
     return;
@@ -48,10 +54,10 @@ export function runLoader({ onReveal, onDone }) {
   const state = { p: 0, target: 0.08 };
   tasks.forEach((t) => t.then(() => { done++; state.target = Math.max(state.target, done / tasks.length); }));
   // Nunca segura a página mais que ~2,6 s esperando recursos
-  const maxTimer = setTimeout(() => (state.target = 1), env.returning ? 900 : 2600);
-
-  const short = env.returning;
-  const minTime = short ? 0.7 : 1.9;
+  // Quem chega por um link de seção (/#servicos) vê a versão curta
+  const short = env.returning || !!location.hash;
+  const maxTimer = setTimeout(() => (state.target = 1), short ? 900 : 2400);
+  const minTime = short ? 0.7 : 1.3;
   const start = performance.now();
 
   // ---------- Estados iniciais ----------
@@ -110,8 +116,28 @@ export function runLoader({ onReveal, onDone }) {
   };
   gsap.ticker.add(tick);
 
+  // ---------- Pular abertura (botão ou Esc) ----------
+  let exiting = false;
+  const skip = () => {
+    if (exiting) return;
+    exiting = true;
+    gsap.ticker.remove(tick);
+    clearTimeout(maxTimer);
+    intro.kill();
+    document.removeEventListener('keydown', onKey);
+    onReveal?.();
+    gsap.to([loader, skipBtn], { opacity: 0, duration: 0.3, ease: 'power2.out', onComplete: () => { loader.remove(); finish(); } });
+  };
+  const onKey = (e) => { if (e.key === 'Escape') skip(); };
+  skipBtn?.addEventListener('click', skip);
+  document.addEventListener('keydown', onKey);
+
   // ---------- Saída: listras encaixam, cones se abrem, portas duplas ----------
   function exit() {
+    if (exiting) return;
+    exiting = true;
+    document.removeEventListener('keydown', onKey);
+    gsap.to(skipBtn, { opacity: 0, duration: 0.2 });
     const tl = gsap.timeline({
       onComplete: () => { loader.remove(); finish(); },
     });
@@ -120,7 +146,7 @@ export function runLoader({ onReveal, onDone }) {
       .to([center, meta], { opacity: 0, scale: 0.97, duration: 0.45, ease: 'power2.in' }, '<0.1')
       .to(spots, { opacity: 0, duration: 0.35 }, '<0.25')
       .add(() => onReveal?.(), '-=0.05')
-      .to(doors[0], { xPercent: -101, duration: 1.05, ease: 'tazz.inOut' }, '<')
-      .to(doors[1], { xPercent: 101, duration: 1.05, ease: 'tazz.inOut' }, '<');
+      .to(doors[0], { xPercent: -101, duration: 0.85, ease: 'tazz.inOut' }, '<')
+      .to(doors[1], { xPercent: 101, duration: 0.85, ease: 'tazz.inOut' }, '<');
   }
 }

@@ -5,7 +5,7 @@ import { FOTOS, PAREDE } from '../data/fotos.js';
 import { CATEGORIAS, PROFISSIONAIS } from '../data/services.js';
 import { BARBEIROS, BASTIDORES } from '../data/team.js';
 import { DEPOIMENTOS, TEMAS } from '../data/reviews.js';
-import { LINKS, HORARIO, DIAS, EVENTOS } from '../data/site.js';
+import { LINKS, HORARIO, DIAS, EVENTOS, FUNDACAO, whatsTexto } from '../data/site.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -31,6 +31,10 @@ function applyLinks() {
   $$('[data-link="whatsapp"]').forEach((a) => {
     if (!a.href.includes('text=')) a.href = LINKS.whatsapp;
   });
+  $$('[data-link="mapa"]').forEach((a) => (a.href = LINKS.mapa));
+  // Ano de fundação: só aparece depois de confirmado em site.js
+  const desde = $('[data-fundacao]');
+  if (desde && FUNDACAO) { desde.textContent = `Desde ${FUNDACAO}`; desde.hidden = false; }
 }
 
 // "BARBEARIA" do logo: uma letra por span para justificar na largura do logo
@@ -83,18 +87,24 @@ export function renderCardapio(catId) {
   const rows = cat.itens
     .map((it) => {
       const name = `<div class="c-name"><strong>${esc(it.nome)}</strong>${it.desc ? `<span>${esc(it.desc)}</span>` : ''}<em>${it.min} min</em></div>`;
+      const link = `${LINKS.agendar}?servico=${slug(it.nome)}`;
       let cells;
       if (it.unico) {
-        cells = `<div class="c-unico">${fmtPreco(it.unico)}<span class="serif">profissional sob consulta</span></div>`;
+        // Mesmo valor com qualquer profissional (é assim que a agenda oferece o serviço)
+        cells = `<a class="c-unico" href="${link}" aria-label="Agendar ${esc(it.nome)}: R$ ${it.unico}, mesmo valor com qualquer profissional">${fmtPreco(it.unico)}<span class="serif">mesmo valor com qualquer profissional</span><span class="c-go" aria-hidden="true">Agendar →</span></a>`;
       } else {
         cells = PROFISSIONAIS.map((p) => {
           const v = it.precos[p.id];
-          return v === undefined
-            ? `<div class="c-cell is-empty" data-pro="${esc(p.nome)}"><span class="c-none" aria-label="não disponível">—</span></div>`
-            : `<a class="c-cell" href="${LINKS.agendar}?servico=${slug(it.nome)}&amp;barbeiro=${p.id}" data-pro="${esc(p.nome)}" aria-label="${esc(it.nome)} com ${esc(p.nome)}: ${v === 'consultar' ? 'sob consulta' : 'R$ ' + v}">${fmtPreco(v)}</a>`;
+          if (v === undefined) return `<div class="c-cell is-empty" data-pro="${esc(p.nome)}"><span class="c-none" aria-label="não disponível">—</span></div>`;
+          if (v === 'consultar') {
+            // Sob consulta: vai direto ao WhatsApp com a pergunta pronta, sem passar pela agenda
+            const wa = whatsTexto(`Olá, Tazz! Vim pelo site e quero saber o valor de ${it.nome} com o ${p.nome}.`);
+            return `<a class="c-cell c-cell--consult" href="${wa}" target="_blank" rel="noopener" data-pro="${esc(p.nome)}" aria-label="${esc(it.nome)} com ${esc(p.nome)}: valor sob consulta. Perguntar no WhatsApp">${fmtPreco(v)}<span class="c-go" aria-hidden="true">Perguntar ↗</span></a>`;
+          }
+          return `<a class="c-cell" href="${link}&amp;barbeiro=${p.id}" data-pro="${esc(p.nome)}" aria-label="Agendar ${esc(it.nome)} com ${esc(p.nome)}: R$ ${v}">${fmtPreco(v)}<span class="c-go" aria-hidden="true">Agendar →</span></a>`;
         }).join('');
       }
-      return `<div class="c-row" data-row>${name}${cells}<a class="c-agendar" href="${LINKS.agendar}?servico=${slug(it.nome)}">${it.unico ? 'Consultar' : 'Agendar'} →</a></div>`;
+      return `<div class="c-row${it.unico ? ' c-row--unico' : ''}" data-row>${name}${cells}${it.unico ? '' : `<a class="c-agendar" href="${link}">Agendar →</a>`}</div>`;
     })
     .join('');
   box.innerHTML = head + rows;
@@ -106,7 +116,7 @@ function renderEquipe() {
     const src = FOTOS[b.foto];
     const media = src
       ? `<img src="${src}" alt="${esc(b.nome)}, ${esc(b.papel.toLowerCase())} da Tazz" loading="lazy" />`
-      : `<span class="monograma"><span class="monograma__letra">${esc(b.nome[0])}</span><span class="monograma__nota">Foto em breve</span></span>`;
+      : `<span class="monograma"><span class="monograma__letra">${esc(b.nome[0])}</span></span>`;
     return `<article class="barbeiro" data-barbeiro="${b.id}">
       <span class="barbeiro__spot" aria-hidden="true"></span>
       <button class="barbeiro__btn" type="button" data-open-bio="${b.id}" aria-label="Conhecer ${esc(b.nome)}" data-cursor-label="Conhecer">

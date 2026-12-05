@@ -48,7 +48,7 @@ Testado em Chrome desktop (1440×900) e celular (390×844): 120 fps, sem erros n
 | **Fotos** (trocar recortes por fotos oficiais) | `src/data/fotos.js` + arquivos em `public/fotos/` |
 | Serviços e preços | `src/data/services.js` |
 | Equipe e bios | `src/data/team.js` |
-| Horário, links (AppBarber, WhatsApp), eventos | `src/data/site.js` |
+| Horário, ano de fundação, links (agenda, WhatsApp, mapa), eventos | `src/data/site.js` |
 | Avaliações e nota | `src/data/reviews.js` |
 | Cores, fontes, tamanhos | `src/styles/tokens.css` |
 | Textos das seções | `index.html` |
@@ -63,7 +63,8 @@ Os retratos da equipe estão `null` (aparece um monograma com "foto em breve") a
 ## Pendências antes de publicar
 
 - **Horário oficial:** o Google e o AppBarber mostram horários diferentes. O site usa o do AppBarber (seg–sex 9h–19h, sáb 9h–15h).
-- **Ano de fundação:** a seção História mostra "Desde [ano]".
+- **Ano de fundação:** a História só mostra "Desde …" quando `FUNDACAO` for preenchido em `src/data/site.js`.
+- **Serviços de preço único** (visagismo, selagem, limpeza de pele, hidratação, detalhes): o site e a agenda dizem "mesmo valor com qualquer profissional". Confirmar com a Tazz.
 - **Fotos oficiais:** retratos da equipe, ritual, fachada e eventos.
 - **Autorização de imagem:** obrigatória para fotos de crianças e de clientes.
 - **Logo vetorial (SVG):** o logo foi recriado em tipografia variável. Quem decide se fica assim ou se troca pelo arquivo original é o dono.

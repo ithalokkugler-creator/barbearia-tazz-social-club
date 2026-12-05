@@ -4,6 +4,14 @@ import { gsap, ScrollTrigger, Flip, Draggable, $, $$, env, lenis, stopScroll, st
 import { FOTOS, PAREDE } from '../data/fotos.js';
 import { renderCardapio, bioHTML } from './render.js';
 
+// Janela aberta (bio, foto ampliada): o resto da página fica inerte, então o Tab
+// não escapa para links escondidos atrás dela.
+function isolar(dialog) {
+  const outros = [...document.body.children].filter((el) => el !== dialog && !el.contains(dialog) && !el.inert && el.tagName !== 'SCRIPT');
+  outros.forEach((el) => (el.inert = true));
+  return () => outros.forEach((el) => (el.inert = false));
+}
+
 export function initSections() {
   initIndice();
   initRitual();
@@ -11,6 +19,7 @@ export function initSections() {
   initEquipe();
   initParede();
   initMarquees();
+  initMarqueePause();
   initExperience();
   initRodape();
   initSwingFrames();
@@ -90,31 +99,56 @@ function initRitual() {
   const passos = $$('[data-passo]');
   initSteam();
 
+  const stepBtns = $$('[data-ritual-step]');
   gsap.matchMedia().add('(min-width: 768px) and (min-height: 561px)', () => {
       if (!env.motion) return;
       const distance = () => track.scrollWidth - window.innerWidth;
+      const marcar = (p) => {
+        const atual = Math.min(passos.length - 1, Math.round(p * (passos.length - 1)));
+        stepBtns.forEach((b, i) => b.setAttribute('aria-current', i === atual ? 'step' : 'false'));
+      };
       const tween = gsap.to(track, {
         x: () => -distance(),
         ease: 'none',
         scrollTrigger: {
           trigger: section,
           start: 'top top',
-          end: () => `+=${distance() * 1.15}`,
+          // Percurso mais curto: menos rolagem presa na seção
+          end: () => `+=${distance() * 0.8}`,
           pin,
           pinType: lenis ? 'transform' : 'fixed',
           scrub: 1,
           invalidateOnRefresh: true,
           anticipatePin: 1,
-          onUpdate: (s) => gsap.set(bar, { scaleX: s.progress }),
+          onUpdate: (s) => { gsap.set(bar, { scaleX: s.progress }); marcar(s.progress); },
         },
       });
+      marcar(0);
+      // Etapas clicáveis: levam direto ao passo escolhido
+      const irPara = (i) => {
+        const st = tween.scrollTrigger;
+        const y = st.start + (st.end - st.start) * (i / (passos.length - 1));
+        if (lenis) lenis.scrollTo(y, { duration: 1.1 });
+        else window.scrollTo({ top: y, behavior: 'smooth' });
+      };
+      const handlers = stepBtns.map((b, i) => { const h = () => irPara(i); b.addEventListener('click', h); return h; });
       passos.forEach((p) => {
         gsap.fromTo($('.passo__svg', p), { scale: 0.86, opacity: 0.4 }, {
           scale: 1, opacity: 1, ease: 'none',
           scrollTrigger: { trigger: p, containerAnimation: tween, start: 'left 85%', end: 'left 35%', scrub: true },
         });
       });
+      return () => stepBtns.forEach((b, i) => b.removeEventListener('click', handlers[i]));
   });
+
+  // Sem animações: a faixa rola de lado normalmente e as etapas levam a cada passo
+  if (!env.motion) {
+    stepBtns.forEach((b, i) => b.addEventListener('click', () => {
+      const vp = track.parentElement;
+      vp.scrollTo({ left: passos[i].offsetLeft - passos[0].offsetLeft, behavior: 'auto' });
+      stepBtns.forEach((x, j) => x.setAttribute('aria-current', j === i ? 'step' : 'false'));
+    }));
+  }
 
   // Traços das ilustrações do ritual
   $$('.passo__svg').forEach((svg) => {
@@ -242,10 +276,12 @@ function initEquipe() {
   const overlay = $('.drawer__overlay', drawer);
   const content = $('[data-drawer-content]', drawer);
   let last = null;
+  let liberar = null;
   const isMobile = () => window.innerWidth < 768;
 
   const open = (id) => {
     last = document.activeElement;
+    liberar = isolar(drawer);
     content.innerHTML = bioHTML(id);
     drawer.classList.add('is-open');
     drawer.setAttribute('aria-hidden', 'false');
@@ -262,6 +298,7 @@ function initEquipe() {
     gsap.to(overlay, { opacity: 0, duration: env.motion ? 0.6 : 0.01, onComplete: () => {
       drawer.classList.remove('is-open');
       drawer.setAttribute('aria-hidden', 'true');
+      liberar?.(); liberar = null;
       startScroll();
       last?.focus?.();
     } });
@@ -338,6 +375,7 @@ function initParede() {
   const cap = $('[data-lightbox-cap]', lb);
   let idx = 0;
   let lastFocus = null;
+  let liberarLb = null;
   const show = (i) => {
     idx = (i + PAREDE.length) % PAREDE.length;
     img.src = PAREDE[idx].src;
@@ -346,6 +384,7 @@ function initParede() {
   };
   function openLightbox(i, frame) {
     lastFocus = document.activeElement;
+    liberarLb = isolar(lb);
     show(i);
     lb.classList.add('is-open');
     lb.setAttribute('aria-hidden', 'false');
@@ -368,6 +407,7 @@ function initParede() {
   const closeLb = () => gsap.to(lb, { opacity: 0, duration: 0.35, onComplete: () => {
     lb.classList.remove('is-open');
     lb.setAttribute('aria-hidden', 'true');
+    liberarLb?.(); liberarLb = null;
     startScroll();
     lastFocus?.focus?.();
   } });
@@ -404,21 +444,43 @@ function initMarquees() {
     let hover = false;
     let boost = 0;
     let visible = false;
+    let toque = 0;
     new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(m);
+    // Mouse em cima: para no lugar para ler. Toque: segura enquanto o dedo está
+    // na faixa e mais 4 s depois.
     m.addEventListener('mouseenter', () => (hover = true));
     m.addEventListener('mouseleave', () => (hover = false));
+    m.addEventListener('touchstart', () => (toque = Infinity), { passive: true });
+    m.addEventListener('touchend', () => (toque = performance.now() + 4000), { passive: true });
     ScrollTrigger.create({ trigger: m, start: 'top bottom', end: 'bottom top', onUpdate: (s) => (boost = Math.min(Math.abs(s.getVelocity()) / 60, 22)) });
     let half = track.scrollWidth / 3;
     new ResizeObserver(() => (half = track.scrollWidth / 3)).observe(track);
     const setX = gsap.quickSetter(track, 'x', 'px');
     gsap.ticker.add((t, dt) => {
-      if (!visible || !half) return;
-      const v = hover ? speed * 0.15 : speed + Math.sign(speed) * boost * 6;
+      if (!visible || !half || m.classList.contains('is-paused') || hover || toque > performance.now()) return;
+      const v = speed + Math.sign(speed) * boost * 6;
       boost *= 0.94;
       x -= (v * dt) / 1000;
       if (x <= -half) x += half;
       if (x > 0) x -= half;
       setX(x);
+    });
+  });
+}
+
+// Botões "Pausar" ao lado dos letreiros (pausam os letreiros da própria seção)
+function initMarqueePause() {
+  $$('[data-marquee-pause]').forEach((btn) => {
+    const sec = btn.closest('section');
+    const ms = $$('[data-marquee]', sec);
+    const label = $('[data-marquee-pause-label]', btn);
+    const base = label.textContent;
+    if (!env.motion) { btn.hidden = true; return; }
+    btn.addEventListener('click', () => {
+      const pausado = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(pausado));
+      label.textContent = pausado ? base.replace('Pausar', 'Continuar') : base;
+      ms.forEach((m) => m.classList.toggle('is-paused', pausado));
     });
   });
 }

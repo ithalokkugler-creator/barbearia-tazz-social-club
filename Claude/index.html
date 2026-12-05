@@ -84,6 +84,7 @@
       <span class="loader__place">Paranaguá — PR</span>
     </div>
   </div>
+  <button class="loader-skip" type="button" data-loader-skip>Pular abertura <span aria-hidden="true">→</span></button>
   <p class="sr-only" aria-live="polite" data-loader-live>Carregando a Tazz Social Club…</p>
 
   <!-- ============ HUD ============ -->
@@ -254,7 +255,7 @@
         <div class="wrap historia__grid">
           <div class="historia__labels" data-reveal>
             <span class="serif">Nossa história</span>
-            <span class="serif">Desde [ano]</span>
+            <span class="serif" data-fundacao hidden></span>
           </div>
           <figure class="historia__media moldura" data-slot-figure="historiaRetrato">
             <div class="moldura__inner">
@@ -396,8 +397,14 @@
               </article>
             </div>
           </div>
-          <div class="wrap ritual__progress" aria-hidden="true">
-            <span class="barra-listrada"><i class="barra-listrada__fill" data-ritual-bar></i><i class="barra-listrada__b"></i><i class="barra-listrada__r"></i></span>
+          <div class="wrap ritual__progress">
+            <nav class="ritual__steps" aria-label="Etapas do ritual" data-ritual-steps>
+              <button type="button" data-ritual-step="0"><span>01</span> Escuta</button>
+              <button type="button" data-ritual-step="1"><span>02</span> Toalha quente</button>
+              <button type="button" data-ritual-step="2"><span>03</span> Espuma</button>
+              <button type="button" data-ritual-step="3"><span>04</span> Navalha</button>
+            </nav>
+            <span class="barra-listrada" aria-hidden="true"><i class="barra-listrada__fill" data-ritual-bar></i><i class="barra-listrada__b"></i><i class="barra-listrada__r"></i></span>
           </div>
         </div>
       </section>
@@ -418,6 +425,7 @@
             <p class="body-l cardapio__intro" data-reveal>Valores por profissional. Atendimento com hora marcada, do corte rápido ao ritual completo com toalha quente.</p>
           </div>
 
+          <p class="cardapio__hint serif" data-reveal><span class="cardapio__hint-desk">Clique</span><span class="cardapio__hint-mob">Toque</span> no valor para agendar direto com aquele profissional.</p>
           <div class="tabs" role="tablist" aria-label="Categorias de serviço" data-tabs></div>
           <div class="cardapio__table" data-cardapio aria-live="polite"></div>
 
@@ -476,15 +484,16 @@
               <li class="chip">Hora marcada, sem espera</li>
             </ul>
             <div class="pequenos__ctas" data-reveal>
-              <a class="btn btn--paper" href="/agendar-v2/?servico=corte-infantil" data-magnetic data-cursor-label="Agendar">
+              <a class="btn btn--paper" href="/agendar-v2/?servico=corte-infantil&amp;barbeiro=emerson" data-magnetic data-cursor-label="Agendar">
                 <span class="mini-stripes" aria-hidden="true"><i></i><i></i></span>
-                <span class="btn__text">Agendar o corte do pequeno</span><span class="btn__fill" aria-hidden="true"></span>
+                <span class="btn__text">Agendar com o Emerson</span><span class="btn__fill" aria-hidden="true"></span>
               </a>
+              <a class="link-listrado" href="/agendar-v2/?servico=corte-infantil">Ou escolher outro barbeiro →</a>
             </div>
           </div>
           <div class="pequenos__frames" aria-hidden="true">
-            <div class="quadro quadro--salvia pequenos__frame pequenos__frame--a" data-swing><div class="quadro__inner slot-vazio"><span class="slot-vazio__icon">✂</span><span class="slot-vazio__txt">Foto do pequeno<br><small>com autorização dos pais</small></span></div></div>
-            <div class="quadro quadro--madeira pequenos__frame pequenos__frame--b" data-swing><div class="quadro__inner slot-vazio"><span class="slot-vazio__icon">★</span><span class="slot-vazio__txt">Primeiro corte<br><small>com autorização dos pais</small></span></div></div>
+            <div class="quadro quadro--salvia pequenos__frame pequenos__frame--a" data-swing><div class="quadro__inner slot-vazio"><span class="slot-vazio__icon">✂</span><span class="slot-vazio__txt">Chegou olhando tudo<br><small>e sentou como gente grande</small></span></div></div>
+            <div class="quadro quadro--madeira pequenos__frame pequenos__frame--b" data-swing><div class="quadro__inner slot-vazio"><span class="slot-vazio__icon">★</span><span class="slot-vazio__txt">Saiu querendo voltar<br><small>o primeiro corte a gente não esquece</small></span></div></div>
           </div>
         </div>
       </section>
@@ -529,6 +538,7 @@
         <div class="marquee" data-marquee data-speed="38"><div class="marquee__track" data-marquee-track></div></div>
         <div class="marquee marquee--tags" data-marquee data-speed="-28"><div class="marquee__track" data-marquee-tags></div></div>
         <div class="wrap vozes__ctas" data-reveal>
+          <button class="marquee-pause" type="button" data-marquee-pause="vozes" aria-pressed="false"><span class="marquee-pause__icon" aria-hidden="true"></span><span data-marquee-pause-label>Pausar depoimentos</span></button>
           <a class="link-listrado" href="https://www.google.com/search?q=Barbearia+Tazz+Social+Club+Paranagu%C3%A1" target="_blank" rel="noopener">Ler as avaliações no Google ↗</a>
         </div>
       </section>
@@ -555,7 +565,10 @@
             </div>
           </div>
           <div class="experience__onde">
-            <p class="eyebrow wrap">Onde a Tazz já esteve</p>
+            <div class="wrap experience__onde-head">
+              <p class="eyebrow">Onde a Tazz já esteve</p>
+              <button class="marquee-pause" type="button" data-marquee-pause="experience" aria-pressed="false"><span class="marquee-pause__icon" aria-hidden="true"></span><span data-marquee-pause-label>Pausar</span></button>
+            </div>
             <div class="marquee marquee--outline" data-marquee data-speed="30"><div class="marquee__track" data-marquee-events></div></div>
           </div>
         </div>
@@ -602,18 +615,19 @@
             <div class="visite__col" data-reveal>
               <span class="serif visite__label">Endereço</span>
               <address>Av. Gov. Bento Munhoz da Rocha Neto, 43<br>Vila Itiberê · Paranaguá – PR<br>83209-000</address>
-              <a class="link-listrado" href="https://www.google.com/maps/search/?api=1&query=Barbearia%20Tazz%20Social%20Club%20Paranagu%C3%A1" target="_blank" rel="noopener">Como chegar ↗</a>
+              <a class="link-listrado" href="#" data-link="mapa" target="_blank" rel="noopener">Como chegar ↗</a>
             </div>
             <div class="visite__col" data-reveal>
               <span class="serif visite__label">Horário</span>
               <ul class="horario" data-horario></ul>
               <span class="status" data-status><i class="status__dot"></i><span data-status-text>Horário</span></span>
+              <p class="visite__obs">Feriados e horários especiais: confirme pelo <a href="#" data-link="whatsapp" target="_blank" rel="noopener">WhatsApp</a>.</p>
             </div>
             <div class="visite__col" data-reveal>
               <span class="serif visite__label">Contato</span>
               <p><a href="https://wa.me/5541998037006" target="_blank" rel="noopener" data-link="whatsapp">WhatsApp (41) 99803-7006</a><br><a href="tel:+554137224183">Fixo (41) 3722-4183</a><br><a href="https://www.instagram.com/tazzsocialclub/" target="_blank" rel="noopener">Instagram @tazzsocialclub</a></p>
             </div>
-            <a class="visite__map" href="https://www.google.com/maps/search/?api=1&query=Barbearia%20Tazz%20Social%20Club%20Paranagu%C3%A1" target="_blank" rel="noopener" data-reveal data-cursor-label="Mapa" aria-label="Abrir a localização no Google Maps">
+            <a class="visite__map" href="#" data-link="mapa" target="_blank" rel="noopener" data-reveal data-cursor-label="Mapa" aria-label="Abrir a localização exata da Tazz no Google Maps">
               <svg viewBox="0 0 400 260" aria-hidden="true" class="visite__map-svg">
                 <rect width="400" height="260" fill="#161617"/>
                 <g stroke="#2a2a2c" stroke-width="10" fill="none" stroke-linecap="round">
@@ -625,7 +639,8 @@
                 <text x="16" y="112" fill="#6f7766" font-family="Montserrat, sans-serif" font-size="9" letter-spacing="2">AV. GOV. BENTO MUNHOZ DA ROCHA NETO</text>
                 <g transform="translate(200 122)"><circle r="26" fill="#f3c98b" opacity=".12"/><circle r="14" fill="#f3c98b" opacity=".18"/><rect x="-5" y="-34" width="10" height="34" rx="3" fill="#efe9df"/><path d="M-5 -30 5 -24M-5 -20 5 -14M-5 -10 5 -4" stroke="#d22630" stroke-width="3"/><circle r="4" fill="#efe9df"/></g>
               </svg>
-              <span class="visite__map-cta eyebrow">Abrir no mapa ↗</span>
+              <span class="visite__map-tag eyebrow">Mapa ilustrativo</span>
+              <span class="visite__map-cta eyebrow">Ver no Google Maps ↗</span>
             </a>
           </div>
         </div>

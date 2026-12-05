@@ -1,6 +1,9 @@
 // Serviços e valores — capturados do AppBarber em 23/11/2026.
 // Preço em reais por profissional. Ausente = o profissional não oferece pelo app.
 // "consultar" = valor sob consulta.
+// "unico" = mesmo valor com qualquer profissional (a agenda oferece com os quatro).
+// ⚠ A CONFIRMAR COM A TAZZ: se algum desses serviços for só com um profissional, troque
+// "unico" por "precos" com quem faz.
 export const PROFISSIONAIS = [
   { id: 'ian', nome: 'Ian', papel: 'Barbeiro' },
   { id: 'lucas', nome: 'Lucas', papel: 'Barbeiro' },
